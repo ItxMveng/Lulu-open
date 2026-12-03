@@ -43,6 +43,7 @@ Stack : PHP 8.2 + Apache (Docker), MySQL managé externe. Le déploiement est pi
 - **Plan gratuit** : le service se met en veille après inactivité (premier accès plus lent).
 - **Lecture des PDF** : `pdftotext` (poppler) est inclus dans l'image.
 - **IA** : sans `MISTRAL_API_KEY`, l'IA fonctionne en mode local dégradé.
+- **Lecture d'images** : `MISTRAL_VISION_MODEL` sélectionne le modèle de vision (défaut : `ministral-14b-latest`). L'ancien `pixtral-12b-2409` est retiré de l'API ; ne plus le configurer. Vérifier un import d'image depuis un compte candidat après le déploiement.
 - **HTTPS** : géré par Render ; l'app détecte `X-Forwarded-Proto` (cookies sécurisés OK).
 
 ## 6. Mise à jour

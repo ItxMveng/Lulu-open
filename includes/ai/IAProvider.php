@@ -46,7 +46,7 @@ final class IAProvider
     }
 
     /**
-     * Lecture d'une image par un modèle de vision (Mistral pixtral).
+     * Lecture d'une image par un modèle de vision Mistral configurable.
      * $dataUri : "data:image/jpeg;base64,....". Retourne le texte extrait ou null.
      */
     public function visionExtract(string $dataUri, string $instruction): ?string
@@ -56,7 +56,7 @@ final class IAProvider
         }
 
         $payload = [
-            'model' => 'pixtral-12b-2409',
+            'model' => (string) env('MISTRAL_VISION_MODEL', 'ministral-14b-latest'),
             'messages' => [[
                 'role' => 'user',
                 'content' => [
